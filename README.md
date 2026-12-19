@@ -1,5 +1,9 @@
 # 🛶 Model Ark
 
+<p align="center">
+  <img src="docs/images/hero.webp" alt="Model Ark — a wooden ark carrying open AI models across rough seas toward clear skies" width="900">
+</p>
+
 **An ark for open weights.** One small, dependency-free script that downloads a
 curated, licence-checked archive of open AI models — LLMs, code, vision, OCR,
 speech, embeddings, rerankers, image and video generation — onto a drive you

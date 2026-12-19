@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- README hero image, centered under the title
+  (`docs/images/hero.webp`, optimized for the repo).
+
 ## 1.1.1 — 2026-12-18
 - Packaging polish so the dashboard is the front door: README leads with
   the no-command-line dashboard and a no-git ZIP download; Windows
