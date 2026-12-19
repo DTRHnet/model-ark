@@ -1,0 +1,15 @@
+[Unit]
+Description=Model Ark — open model archive downloader
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust paths to where you cloned the repo and where the archive lives.
+WorkingDirectory=%h/model-ark
+ExecStart=/usr/bin/python3 %h/model-ark/model_ark.py --root %h/ai-models --tier A,B,C --rate-mbps 25 --min-free-gb 50
+Restart=on-failure
+RestartSec=300
+
+[Install]
+WantedBy=default.target

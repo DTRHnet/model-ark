@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  smoke:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m py_compile model_ark.py
+      - run: python model_ark.py --list
+      - run: python model_ark.py --tier A --category audio --list
+      - run: python -m unittest discover -s tests -v

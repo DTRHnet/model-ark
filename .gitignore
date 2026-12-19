@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.part
+*.bad
+ai-models/
+download-state.json
+*.log

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.modelark</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>/Users/YOU/model-ark/model_ark.py</string>
+    <string>--root</string><string>/Volumes/Archive/ai-models</string>
+    <string>--tier</string><string>A,B,C</string>
+    <string>--rate-mbps</string><string>25</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><false/>
+  <key>StandardOutPath</key><string>/tmp/model-ark.out.log</string>
+  <key>StandardErrorPath</key><string>/tmp/model-ark.err.log</string>
+</dict>
+</plist>
