@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 — 2026-12-18
+- Dashboard UI (`model_ark_ui.py`): pretty local web UI, stdlib only,
+  double-click launchers for Windows/macOS/Linux, start/stop, live
+  progress, disk space, per-model status and log — no command line.
+
 ## 1.0.0 — 2026-12-18
 - First public release: cross-platform (Windows/macOS/Linux) resumable,
   SHA-256-verified downloader, standard library only.

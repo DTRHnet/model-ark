@@ -84,6 +84,21 @@ HF_TOKEN=hf_... python3 model_ark.py --only FLUX
 $env:HF_TOKEN = "hf_..."; python model_ark.py --only FLUX
 ```
 
+
+## Dashboard (no command line)
+
+Double-click the launcher for your system — it opens a pretty local
+dashboard in your browser (127.0.0.1 only, nothing leaves your machine):
+
+- **Windows:** `Model Ark.bat`
+- **macOS:** `Model Ark.command` (first time: right-click → Open)
+- **Linux:** `./model-ark-ui.sh`
+
+Pick the archive folder and tier, press **Start download**, and watch
+progress, free disk space, per-model status and the log live. **Stop** is
+safe at any time; starting again resumes. Still zero dependencies —
+`model_ark_ui.py` is standard library only, same as the downloader.
+
 ## Sizing expectations
 
 Sizes below are selected-file estimates measured from the Hugging Face API at
