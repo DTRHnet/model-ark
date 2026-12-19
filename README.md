@@ -30,9 +30,33 @@ is worth keeping, download it once, verify it, and keep it.
 - **Honest about licences.** Every model in the manifest carries its licence.
   Gated models are skipped until you accept their terms yourself.
 
-## Quick start
+## Quick start — dashboard, no command line
 
-You need Python 3.9 or newer (`python --version` / `python3 --version`).
+You need Python 3.9 or newer — that's the only requirement, there is
+nothing else to install (no pip, no dependencies). If you don't have it,
+get it from [python.org/downloads](https://www.python.org/downloads/)
+(on Windows, tick **"Add python.exe to PATH"** during setup).
+
+1. **Download Model Ark** — no git needed:
+   [model-ark.zip](https://github.com/DTRHnet/model-ark/archive/refs/heads/main.zip),
+   then unzip it anywhere (a short path like `C:\model-ark` is best on
+   Windows).
+2. **Double-click the launcher** for your system — it opens a pretty
+   local dashboard in your browser (127.0.0.1 only, nothing leaves your
+   machine):
+   - **Windows:** `Model Ark.bat`
+   - **macOS:** `Model Ark.command` (first time: right-click → Open)
+   - **Linux:** `./model-ark-ui.sh`
+3. Pick the archive folder and tier, press **Start download**, and watch
+   progress, free disk space, per-model status and the log live. **Stop**
+   is safe at any time; starting again resumes.
+
+If the dashboard's port is busy it picks a free one automatically and
+opens the right address. Prefer a terminal? The CLI below does the same
+job with more options.
+
+## Command line
+
 Clone, look, then download:
 
 ```bash
@@ -83,21 +107,6 @@ HF_TOKEN=hf_... python3 model_ark.py --only FLUX
 ```powershell
 $env:HF_TOKEN = "hf_..."; python model_ark.py --only FLUX
 ```
-
-
-## Dashboard (no command line)
-
-Double-click the launcher for your system — it opens a pretty local
-dashboard in your browser (127.0.0.1 only, nothing leaves your machine):
-
-- **Windows:** `Model Ark.bat`
-- **macOS:** `Model Ark.command` (first time: right-click → Open)
-- **Linux:** `./model-ark-ui.sh`
-
-Pick the archive folder and tier, press **Start download**, and watch
-progress, free disk space, per-model status and the log live. **Stop** is
-safe at any time; starting again resumes. Still zero dependencies —
-`model_ark_ui.py` is standard library only, same as the downloader.
 
 ## Sizing expectations
 

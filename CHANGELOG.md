@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1 — 2026-12-18
+- Packaging polish so the dashboard is the front door: README leads with
+  the no-command-line dashboard and a no-git ZIP download; Windows
+  launcher tries `py -3` then `python` and explains how to install
+  Python if neither is found (same friendly message on macOS/Linux);
+  dashboard falls back to a free port instead of crashing if 8767 is
+  busy. Still zero dependencies.
+
 ## 1.1.0 — 2026-12-18
 - Dashboard UI (`model_ark_ui.py`): pretty local web UI, stdlib only,
   double-click launchers for Windows/macOS/Linux, start/stop, live

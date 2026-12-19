@@ -168,15 +168,25 @@ class H(BaseHTTPRequestHandler):
         self.send_response(404); self.end_headers()
     def log_message(self, *a): pass
 
+def bind(port):
+    """Bind the dashboard; if the port is taken, let the OS pick a free one."""
+    try:
+        return ThreadingHTTPServer(("127.0.0.1", port), H)
+    except OSError:
+        return ThreadingHTTPServer(("127.0.0.1", 0), H)
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Model Ark dashboard (local, no dependencies)")
     p.add_argument("--port", type=int, default=8767)
     p.add_argument("--root", default=settings["root"])
     p.add_argument("--no-browser", action="store_true")
     a = p.parse_args(argv); settings["root"] = a.root
-    srv = ThreadingHTTPServer(("127.0.0.1", a.port), H)
-    url = f"http://127.0.0.1:{a.port}/"
-    print(f"Model Ark dashboard: {url}  (Ctrl+C to close)")
+    srv = bind(a.port)
+    port = srv.server_address[1]
+    if port != a.port:
+        print(f"Port {a.port} was busy — using free port {port} instead.", flush=True)
+    url = f"http://127.0.0.1:{port}/"
+    print(f"Model Ark dashboard: {url}  (Ctrl+C to close)", flush=True)
     if not a.no_browser:
         threading.Timer(0.5, webbrowser.open, [url]).start()
     try: srv.serve_forever()

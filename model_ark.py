@@ -33,7 +33,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 LOCK = threading.Lock()
 CHUNK = 1024 * 1024
 CATDIR = {"reasoning": "llm"}  # reasoning models live with the LLMs

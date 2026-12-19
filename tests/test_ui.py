@@ -12,4 +12,15 @@ class T(unittest.TestCase):
         self.assertEqual(s["done_count"], 0); self.assertFalse(s["running"])
     def test_page(self):
         self.assertIn("Start download", ui.PAGE)
+    def test_bind_falls_back_to_free_port(self):
+        first = ui.bind(0)
+        try:
+            busy = first.server_address[1]
+            second = ui.bind(busy)
+            try:
+                self.assertNotEqual(second.server_address[1], busy)
+            finally:
+                second.server_close()
+        finally:
+            first.server_close()
 if __name__ == "__main__": unittest.main()
